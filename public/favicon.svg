@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="hkGrad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="55%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#2DD4BF" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#080C14" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#hkGrad)" stroke-width="2.5" stroke-opacity="0.85" />
+  <path d="M16 18V46M16 32H29M29 18V46" stroke="#F8FAFC" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M37 18V46M37 33L49 19M41 29L50 46" stroke="url(#hkGrad)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

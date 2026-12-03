@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   THEME COLOR TOKENS (Edit these CSS variables to customize the palette)
+   ========================================================================== */
+:root {
+  --bg-primary: #080C14;
+  --bg-secondary: #0B1120;
+  --bg-alt: #111827;
+  --bg-card: #141E2E;
+  --bg-card-hover: #172033;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent-cyan: #22D3EE;
+  --accent-sky: #38BDF8;
+  --accent-teal: #2DD4BF;
+  --accent-mint: #A7F3D0;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(34, 211, 238, 0.35);
+}
+
+/* Base rules */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Focus visibility for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.45);
+}
+
+/* Subtle architectural grid background */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Gradient text & borders (Cyan -> Sky -> Teal) */
+.text-gradient-accent {
+  background: linear-gradient(120deg, var(--accent-cyan) 0%, var(--accent-sky) 50%, var(--accent-teal) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-border-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.gradient-border-card:hover {
+  border-color: var(--border-accent);
+  box-shadow: 0 18px 40px -18px rgba(34, 211, 238, 0.22);
+}
+
+/* Soft glassmorphism surface */
+.glass-surface {
+  background: rgba(11, 17, 32, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Smooth edge fade for portrait framing */
+.portrait-mask {
+  -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 45%, #000 66%, rgba(0, 0, 0, 0.65) 82%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 92% at 50% 45%, #000 66%, rgba(0, 0, 0, 0.65) 82%, transparent 100%);
+}
+
+/* Hide scrollbars cleanly for horizontal scroll areas if needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
